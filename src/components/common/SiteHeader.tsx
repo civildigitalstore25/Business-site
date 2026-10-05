@@ -63,7 +63,7 @@ export function SiteHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href={ROUTES.home} className="flex items-center gap-2.5 shrink-0 min-w-0 group">
-            <div className="relative w-9 h-9 sm:w-13 sm:h-13 shrink-0">
+            <div className="relative w-9 h-9 sm:w-9 sm:h-9 shrink-0">
               <Image
                 src={PUBLIC_ASSETS.logo}
                 alt={`${SITE.name} Logo`}
