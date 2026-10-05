@@ -1,8 +1,8 @@
 export const PUBLIC_ASSETS = {
-  logo: "/logo.png",
+  logo: "/logo.jpg",
   dashboardMockup: "/assets/cover-image.png",
   ogImage: "/assets/og-image.svg",
-  favicon: "/logo.png",
+  favicon: "/logo.jpg",
 } as const;
 
 export const DASHBOARD_MOCKUP = {
