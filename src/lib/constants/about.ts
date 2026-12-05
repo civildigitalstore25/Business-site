@@ -8,7 +8,7 @@ export const ABOUT_HERO = {
 } as const;
 
 export const ABOUT_STATS = [
-  { value: "8+", label: "Projects Delivered" },
+  { value: "9+", label: "Projects Delivered" },
   { value: "2+", label: "Years Experience" },
   { value: "15+", label: "Technologies" },
   { value: "3", label: "Certifications" },

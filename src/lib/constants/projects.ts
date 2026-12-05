@@ -75,6 +75,22 @@ export const PROJECTS: ProjectItem[] = [
     projectUrl: "https://gifwoods.com/",
   },
   {
+    id: "grg",
+    name: "GRG Engineering & Design",
+    category: "Structural Engineering & Surveying",
+    description:
+      "A professional consultancy website for GRG in Thanjavur — structural engineering, architectural planning, estimation, blueprints, and licensed surveying led by G.R. Gowtham, M.E.",
+    highlights: [
+      "Service catalog for planning, structural design, and surveying",
+      "Principal-led branding with clear enquiry CTAs",
+      "Architectural gallery and discipline-focused storytelling",
+      "Local SEO-ready structure for Thanjavur clients",
+    ],
+    image: "/projects/grg.png",
+    imageAlt: "GRG Engineering & Design consultancy website homepage screenshot",
+    projectUrl: "https://grg.tomscope.com/",
+  },
+  {
     id: "ks-build-kart",
     name: "KS Build Kart",
     category: "Building Materials Catalog",
