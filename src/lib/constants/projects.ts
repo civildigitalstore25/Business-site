@@ -88,7 +88,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     image: "/projects/grg.png",
     imageAlt: "GRG Engineering & Design consultancy website homepage screenshot",
-    projectUrl: "https://grg.tomscope.com/",
+    projectUrl: "https://www.grgconstruction.in/",
   },
   {
     id: "ks-build-kart",
@@ -104,7 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     image: "/projects/ksbuildkart.png",
     imageAlt: "KS Build Kart building materials website preview",
-    projectUrl: "https://www.ksbuildkart.com/",
+    projectUrl: "https://www.ksbuildkart.in/",
   },
   {
     id: "nk-constructions",
