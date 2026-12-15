@@ -20,6 +20,16 @@ export const NAV_LINKS: NavItem[] = [
       href: `/services#${s.id}`,
     })),
   },
+  {
+    label: "Courses",
+    href: ROUTES.courses,
+    children: [
+      { label: "Full Stack Beginner (4 Months)", href: "/courses#courses" },
+      { label: "Full Stack Advanced (6 Months)", href: "/courses#courses" },
+      { label: "Course Curriculum", href: ROUTES.courseCurriculum },
+      { label: "Register Your Interest", href: ROUTES.courseEnroll },
+    ],
+  },
   { label: "Our Work", href: ROUTES.projects },
   {
     label: "Discover",

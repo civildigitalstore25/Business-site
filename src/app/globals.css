@@ -228,3 +228,31 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── HRMS generated documents (offer letter, payslip) ──
+   Fixed print palette taken from the company templates; it does not follow the
+   site theme or dark mode, so a printed letter always looks the same. */
+@theme {
+  --color-doc-red: #e30613;
+  --color-doc-pink: #fcebeb;
+  --color-doc-ink: #111111;
+  --color-doc-muted: #6b6b6b;
+  --color-doc-line: #d4d4d4;
+  --color-doc-shade: #f3f3f3;
+  --font-document: Calibri, Carlito, "Segoe UI", "Open Sans", Arial, sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

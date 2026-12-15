@@ -1,6 +1,6 @@
 import { SectionLink as Link } from "@/components/common/SectionLink";
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
+import { Lock, Mail, Phone } from "lucide-react";
 import {
   SITE,
   CONTACT,
@@ -117,9 +117,18 @@ export function SiteFooter() {
 
         <div className="mt-6 lg:mt-10 pt-4 lg:pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-slate-500">
           <p suppressHydrationWarning>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-          <Link href={ROUTES.consultation} className="text-sky hover:text-white transition-colors">
-            Book a free consultation →
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href={ROUTES.erpLogin}
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+            >
+              <Lock size={11} className="text-sky" />
+              Admin / Staff ERP Login
+            </Link>
+            <Link href={ROUTES.consultation} className="text-sky hover:text-white transition-colors">
+              Book a free consultation →
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

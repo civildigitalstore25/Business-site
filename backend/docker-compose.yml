@@ -1,0 +1,24 @@
+# Local development database only.
+# Production uses a VPS-installed or managed PostgreSQL (see docs/DEPLOYMENT.md).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: tomscope-hrms-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hrms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hrms_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-tomscope_hrms}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - hrms_pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/01-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hrms -d tomscope_hrms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hrms_pgdata:

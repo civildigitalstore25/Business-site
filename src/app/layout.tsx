@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
 import { GOOGLE_FONTS, PUBLIC_ASSETS, SITE } from "@/lib/constants";
-import { Analytics } from "@/components/common/Analytics";
-import { SiteHeaderClient } from "@/components/common/SiteHeaderClient";
-import { SiteFooter } from "@/components/common/SiteFooter";
-import { ChatWidget } from "@/components/common/ChatWidget";
-import { HashScroll } from "@/components/common/HashScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -50,12 +45,7 @@ export default function RootLayout({
         <link rel="stylesheet" href={GOOGLE_FONTS.stylesheet} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased" suppressHydrationWarning>
-        <HashScroll />
-        <Analytics />
-        <SiteHeaderClient />
-        <main className="flex-1 flex flex-col min-w-0 overflow-x-clip">{children}</main>
-        <SiteFooter />
-        <ChatWidget />
+        {children}
       </body>
     </html>
   );

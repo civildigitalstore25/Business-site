@@ -29,28 +29,34 @@ export const FOOTER_SERVICES = [
 
 export const FOOTER_EXPLORE = [
   { label: "Home", href: ROUTES.home },
+  { label: "Full Stack Courses", href: ROUTES.courses },
+  { label: "Course Curriculum", href: ROUTES.courseCurriculum },
+  { label: "Course Registration", href: ROUTES.courseEnroll },
   { label: "Our Work", href: ROUTES.projects },
   { label: "Client Reviews", href: ROUTES.reviews },
   { label: "How We Code", href: ROUTES.principles },
   { label: "Tech Stack", href: ROUTES.techStack },
   { label: "FAQ", href: ROUTES.faq },
   { label: "Blog", href: ROUTES.blog },
-  { label: "Book Consultation", href: ROUTES.consultation },
 ] as const;
 
 export const FOOTER_COMPANY = [
   { label: "About Us", href: ROUTES.about },
   { label: "Featured Projects", href: ROUTES.projects },
   { label: "All Services", href: ROUTES.services },
+  { label: "Training Programs", href: ROUTES.courses },
+  { label: "Admin & Staff Portal", href: ROUTES.erpLogin },
   { label: "Contact", href: ROUTES.consultation },
 ] as const;
 
 /** Compact links shown on mobile — no long scroll list */
 export const FOOTER_MOBILE_QUICK = [
   { label: "Services", href: ROUTES.services },
+  { label: "Courses", href: ROUTES.courses },
   { label: "About", href: ROUTES.about },
   { label: "Blog", href: ROUTES.blog },
   { label: "FAQ", href: ROUTES.faq },
   { label: "Our Work", href: ROUTES.projects },
+  { label: "Staff Portal", href: ROUTES.erpLogin },
   { label: "Contact", href: ROUTES.consultation },
 ] as const;
