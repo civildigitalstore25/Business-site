@@ -20,6 +20,28 @@ function resolveCookieSecure(raw?: string, nodeEnv?: string): boolean {
   return nodeEnv === "production";
 }
 
+/** Encodes any raw '@' inside the DB password if the user pasted an unencoded URL. */
+function normalizeDatabaseUrl(raw?: string): string | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  const schemeIdx = trimmed.indexOf("://");
+  if (schemeIdx === -1) return trimmed;
+  const rest = trimmed.slice(schemeIdx + 3);
+  const slashIdx = rest.indexOf("/");
+  const authority = slashIdx === -1 ? rest : rest.slice(0, slashIdx);
+  const lastAt = authority.lastIndexOf("@");
+  if (lastAt === -1) return trimmed;
+  const userInfo = authority.slice(0, lastAt);
+  const colonIdx = userInfo.indexOf(":");
+  if (colonIdx === -1) return trimmed;
+  const user = userInfo.slice(0, colonIdx);
+  const pass = userInfo.slice(colonIdx + 1);
+  if (!pass.includes("@")) return trimmed;
+  const safePass = pass.replace(/@/g, "%40");
+  const suffix = slashIdx === -1 ? "" : rest.slice(slashIdx);
+  return `${trimmed.slice(0, schemeIdx + 3)}${user}:${safePass}@${authority.slice(lastAt + 1)}${suffix}`;
+}
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -60,6 +82,7 @@ function loadEnv(): Env {
 
   const parsed = envSchema.safeParse({
     ...process.env,
+    DATABASE_URL: normalizeDatabaseUrl(process.env.DATABASE_URL),
     APP_URL: resolveAppUrl(process.env.APP_URL),
     COOKIE_SECURE: resolveCookieSecure(process.env.COOKIE_SECURE, nodeEnv),
     TRUST_PROXY: trustProxy,

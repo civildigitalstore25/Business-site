@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "prisma generate --schema=backend/prisma/schema.prisma && next build",
+    "build": "prisma generate --schema=backend/prisma/schema.prisma && next build --webpack",
     "postinstall": "prisma generate --schema=backend/prisma/schema.prisma",
     "start": "next start",
     "lint": "eslint"

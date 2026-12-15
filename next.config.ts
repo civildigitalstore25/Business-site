@@ -5,22 +5,59 @@ import type { NextConfig } from "next";
 // via src/app/api/v1/[[...path]]/route.ts using the same Express + Prisma backend.
 const HRMS_API_ORIGIN = (process.env.HRMS_API_ORIGIN ?? "").trim().replace(/\/+$/, "");
 
+const HRMS_EXTERNAL_PACKAGES = [
+  "argon2",
+  "pg",
+  "@prisma/client",
+  "@prisma/adapter-pg",
+  "pino",
+  "pino-http",
+  "pino-pretty",
+  "express",
+  "express-rate-limit",
+  "helmet",
+  "jsonwebtoken",
+  "cookie-parser",
+  "cors",
+  "decimal.js",
+  "zod",
+];
+
+function isExternalPackageRequest(request: string): boolean {
+  return HRMS_EXTERNAL_PACKAGES.some(
+    (pkg) => request === pkg || request.startsWith(`${pkg}/`)
+  );
+}
+
 const nextConfig: NextConfig = {
-  serverExternalPackages: [
-    "argon2",
-    "pg",
-    "@prisma/client",
-    "@prisma/adapter-pg",
-    "pino",
-    "pino-http",
-    "pino-pretty",
-    "express",
-    "express-rate-limit",
-    "helmet",
-    "jsonwebtoken",
-    "cookie-parser",
-    "cors",
-  ],
+  serverExternalPackages: HRMS_EXTERNAL_PACKAGES,
+  outputFileTracingIncludes: {
+    "/api/v1/**": [
+      "./node_modules/argon2/**",
+      "./node_modules/node-gyp-build/**",
+      "./node_modules/@prisma/**",
+      "./node_modules/pg/**",
+    ],
+  },
+  webpack(config, { isServer }) {
+    if (isServer) {
+      const existingExternals = Array.isArray(config.externals)
+        ? config.externals
+        : config.externals
+          ? [config.externals]
+          : [];
+      config.externals = [
+        ({ request }: { request?: string }, callback: (err?: Error | null, result?: string) => void) => {
+          if (request && isExternalPackageRequest(request)) {
+            return callback(null, `commonjs ${request}`);
+          }
+          return callback();
+        },
+        ...existingExternals,
+      ];
+    }
+    return config;
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.jsdelivr.net", pathname: "/gh/devicons/**" },

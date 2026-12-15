@@ -123,6 +123,22 @@ export const PROJECTS: ProjectItem[] = [
     projectUrl: "https://www.nkconstruct.in/",
   },
   {
+    id: "playbillo",
+    name: "PlayBillo",
+    category: "Gaming Cafe Billing SaaS",
+    description:
+      "Gaming cafe billing software for PS5 lounges, PC gaming arenas, and esports centres — featuring live seat timers, GST billing, UPI & WhatsApp receipts, memberships, bookings, and PC / PS5 locks in one app.",
+    highlights: [
+      "Live floor timers for PS5, PC, VR & Snooker stations",
+      "GST billing with instant UPI & WhatsApp receipts",
+      "PC / PS5 session locks, memberships & court bookings",
+      "Built for Indian gaming centres and works worldwide",
+    ],
+    image: "/projects/playbillo.jpg",
+    imageAlt: "PlayBillo gaming cafe billing software for PS5 and PC homepage screenshot",
+    projectUrl: "https://playbillo.com/",
+  },
+  {
     id: "softzcart",
     name: "SoftzCart",
     category: "Digital Software E-Commerce",
