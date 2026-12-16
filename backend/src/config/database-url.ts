@@ -33,7 +33,8 @@ function poolerUsername(current: string, projectRef: string): string {
 }
 
 function formatDatabaseUrl(url: URL, username: string): string {
-  const password = url.password ? `:${encodeURIComponent(url.password)}` : "";
+  // url.password is already percent-encoded; decode first so it is not encoded twice.
+  const password = url.password ? `:${encodeURIComponent(decodeURIComponent(url.password))}` : "";
   const port = url.port ? `:${url.port}` : "";
   return `${url.protocol}//${encodeURIComponent(username)}${password}@${url.hostname}${port}${url.pathname}${url.search}`;
 }
