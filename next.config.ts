@@ -52,7 +52,10 @@ const nextConfig: NextConfig = {
       config.externals = [
         ({ request }: { request?: string }, callback: (err?: Error | null, result?: string) => void) => {
           if (request && isExternalPackageRequest(request)) {
-            return callback(null, `commonjs ${request}`);
+            // ES modules (e.g. Prisma 7's query_compiler_*.mjs) must stay a real import();
+            // "commonjs" turns them into require(), which fails with ERR_REQUIRE_ESM on Vercel.
+            const type = request.endsWith(".mjs") ? "import" : "commonjs";
+            return callback(null, `${type} ${request}`);
           }
           return callback();
         },
