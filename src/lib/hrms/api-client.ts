@@ -19,6 +19,8 @@ type Query = Record<string, string | number | boolean | undefined | null>;
 interface RequestOptions {
   query?: Query;
   body?: unknown;
+  /** Sent as-is with its own Content-Type (file uploads). */
+  file?: Blob;
   /** Internal: do not attempt a token refresh on 401. */
   skipRefresh?: boolean;
 }
@@ -61,6 +63,7 @@ function refreshSession(): Promise<boolean> {
 async function send<T>(method: string, path: string, opts: RequestOptions = {}) {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+  if (opts.file) headers["Content-Type"] = opts.file.type || "application/octet-stream";
   if (!SAFE_METHODS.has(method)) {
     const csrf = readCsrfToken();
     if (csrf) headers[HRMS_CSRF.header] = csrf;
@@ -73,7 +76,7 @@ async function send<T>(method: string, path: string, opts: RequestOptions = {}) 
       headers,
       credentials: "same-origin",
       cache: "no-store",
-      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+      body: opts.file ?? (opts.body === undefined ? undefined : JSON.stringify(opts.body)),
     });
   } catch {
     throw new ApiError(0, "NETWORK_ERROR", HRMS_COPY.errors.network);
@@ -100,6 +103,7 @@ export const api = {
   patch: async <T>(path: string, body?: unknown) => (await send<T>("PATCH", path, { body })).data,
   put: async <T>(path: string, body?: unknown) => (await send<T>("PUT", path, { body })).data,
   delete: async <T>(path: string) => (await send<T>("DELETE", path)).data,
+  upload: async <T>(path: string, file: Blob) => (await send<T>("POST", path, { file })).data,
 };
 
 export function errorMessage(err: unknown): string {

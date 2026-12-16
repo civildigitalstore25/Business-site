@@ -1,53 +1,92 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { BLOG_POSTS, getBlogPost, ROUTES } from "@/constants";
+import { AlertTriangle } from "lucide-react";
+import { BlogArticle } from "@/components/blog/BlogArticle";
+import { ROUTES, SITE } from "@/constants";
+import { getPublishedPostBySlug } from "@/lib/blog/public";
+
+// Publishing or unpublishing takes effect immediately: render on every request.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((p) => ({ slug: p.slug }));
-}
+const absolute = (path: string) => `${SITE.url}${path}`;
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPost(slug);
-  if (!post) return { title: "Post Not Found | Tomscope" };
-  return { title: `${post.title} | Tomscope Blog`, description: post.excerpt };
+  const result = await getPublishedPostBySlug(slug);
+  if (!result.ok) return { title: "Blog | Tomscope" };
+  const post = result.data;
+  if (!post) return { title: "Post Not Found | Tomscope", robots: { index: false } };
+
+  const title = post.seoTitle || post.title;
+  const description = post.seoDescription || post.excerpt;
+  const path = `${ROUTES.blog}/${post.slug}`;
+  const images = post.featuredImageUrl ? [{ url: absolute(post.featuredImageUrl), width: 1200, height: 630, alt: post.title }] : undefined;
+  return {
+    title: `${title} | Tomscope Blog`,
+    description,
+    keywords: post.tags.length ? post.tags : undefined,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: absolute(path),
+      siteName: SITE.name,
+      publishedTime: post.publishedAt ?? undefined,
+      modifiedTime: post.updatedAt,
+      section: post.category ?? undefined,
+      tags: post.tags,
+      authors: post.authorName ? [post.authorName] : undefined,
+      images,
+    },
+    twitter: { card: images ? "summary_large_image" : "summary", title, description, images: images?.map((i) => i.url) },
+  };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  const result = await getPublishedPostBySlug(slug);
+
+  if (!result.ok) {
+    return (
+      <section className="flex min-h-[50vh] items-center justify-center bg-off-white px-4 py-16">
+        <div role="alert" className="flex max-w-md flex-col items-center gap-3 text-center">
+          <AlertTriangle className="size-8 text-slate-400" aria-hidden />
+          <h1 className="text-lg font-bold text-navy">We couldn&apos;t load this article</h1>
+          <p className="text-sm text-[#64748B]">Something went wrong on our side. Please try again in a moment.</p>
+          <Link href={ROUTES.blog} className="text-sm font-semibold text-sky">Back to blog</Link>
+        </div>
+      </section>
+    );
+  }
+  const post = result.data;
   if (!post) notFound();
 
-  const paragraphs = post.content.split("\n\n").filter(Boolean);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    image: post.featuredImageUrl ? absolute(post.featuredImageUrl) : undefined,
+    author: { "@type": post.authorName ? "Person" : "Organization", name: post.authorName ?? SITE.name },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    mainEntityOfPage: absolute(`${ROUTES.blog}/${post.slug}`),
+    keywords: post.tags.join(", ") || undefined,
+  };
 
   return (
     <>
-      <section className="bg-navy text-white py-12 sm:py-14">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
-          <Link href={ROUTES.blog} className="text-xs text-sky inline-flex items-center gap-1 mb-5 sm:mb-6 hover:gap-2 transition-all">
-            <ArrowLeft size={12} /> Back to blog
-          </Link>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-sky block mb-3">{post.category}</span>
-          <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold leading-tight">{post.title}</h1>
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-4">
-            <Calendar size={12} />
-            {post.date} · {post.readTime}
-          </div>
-        </div>
-      </section>
-
-      <article className="bg-white py-10 sm:py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
-          {paragraphs.map((para) => (
-            <p key={para.slice(0, 24)} className="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-              {para}
-            </p>
-          ))}
-        </div>
-      </article>
+      <script
+        type="application/ld+json"
+        // "<" is escaped so post text can never close the script element.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <BlogArticle post={post} />
     </>
   );
 }

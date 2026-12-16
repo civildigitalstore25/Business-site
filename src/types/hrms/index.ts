@@ -179,3 +179,4 @@ export interface ListRowProps {
   trailing: ReactNode;
 }
 export type * from "./documents";
+export type * from "./blog";

@@ -46,6 +46,7 @@ export const PERMISSIONS = {
   performanceManage: "performance:manage",
   assetsManage: "assets:manage",
   announcementsManage: "announcements:manage",
+  blogManage: "blog:manage",
 
   reportsHr: "reports:hr",
   reportsPayroll: "reports:payroll",
@@ -85,6 +86,7 @@ export const PERMISSION_DESCRIPTIONS: Record<PermissionKey, string> = {
   "performance:manage": "Manage review cycles and all performance reviews",
   "assets:manage": "Manage company assets and assignments",
   "announcements:manage": "Create and publish announcements",
+  "blog:manage": "Create, edit, publish and delete website blog posts (Super Admin only)",
   "reports:hr": "View HR, attendance, leave and recruitment reports",
   "reports:payroll": "View salary and payroll reports",
   "settings:manage": "Manage company and policy settings",

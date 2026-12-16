@@ -15,6 +15,11 @@ export const AUDIT_ACTIONS = {
   offerLetterDeleted: "offer_letter.deleted",
   payslipGenerated: "payslip.generated",
   payslipDeleted: "payslip.deleted",
+  blogPostCreated: "blog_post.created",
+  blogPostUpdated: "blog_post.updated",
+  blogPostPublished: "blog_post.published",
+  blogPostUnpublished: "blog_post.unpublished",
+  blogPostDeleted: "blog_post.deleted",
 } as const;
 
 export const AUDIT_ENTITIES = {
@@ -25,4 +30,5 @@ export const AUDIT_ENTITIES = {
   role: "role",
   offerLetter: "offer_letter",
   payslip: "payslip",
+  blogPost: "blog_post",
 } as const;

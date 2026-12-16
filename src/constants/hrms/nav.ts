@@ -1,4 +1,4 @@
-import { FileText, KeyRound, LayoutDashboard, LayoutGrid, Users } from "lucide-react";
+import { FileText, KeyRound, LayoutDashboard, LayoutGrid, Newspaper, Users } from "lucide-react";
 import { PERMISSIONS } from "@shared/constants/permissions";
 import type { HrmsNavItem } from "@/types/hrms";
 import { HRMS_ROUTES } from "./routes";
@@ -27,6 +27,12 @@ export const ADMIN_NAV: readonly HrmsNavItem[] = [
     href: HRMS_ROUTES.admin.documents,
     icon: FileText,
     anyOf: [PERMISSIONS.offersCreate, PERMISSIONS.payrollPublish],
+  },
+  {
+    label: "Blog",
+    href: HRMS_ROUTES.admin.blog,
+    icon: Newspaper,
+    anyOf: [PERMISSIONS.blogManage],
   },
 ];
 

@@ -25,6 +25,12 @@ export const HRMS_API = {
     payslip: (id: string) => `/documents/payslips/${encodeURIComponent(id)}`,
     salary: (employeeId: string) => `/documents/salary/${encodeURIComponent(employeeId)}`,
   },
+  blog: {
+    posts: "/blog/admin/posts",
+    post: (id: string) => `/blog/admin/posts/${encodeURIComponent(id)}`,
+    status: (id: string) => `/blog/admin/posts/${encodeURIComponent(id)}/status`,
+    images: "/blog/admin/images",
+  },
   notifications: {
     list: "/notifications",
     readAll: "/notifications/read-all",
@@ -53,6 +59,9 @@ export const HRMS_QUERY_KEYS = {
   latestOfferLetter: (employeeId: string) => ["hrms", "documents", "offer-letter-latest", employeeId] as const,
   payslip: (id: string) => ["hrms", "documents", "payslip", id] as const,
   salaryRates: (employeeId: string) => ["hrms", "documents", "salary", employeeId] as const,
+  blog: ["hrms", "blog"] as const,
+  blogList: (filters: object) => ["hrms", "blog", "list", filters] as const,
+  blogPost: (id: string) => ["hrms", "blog", "post", id] as const,
 } as const;
 
 export const HRMS_QUERY_DEFAULTS = {

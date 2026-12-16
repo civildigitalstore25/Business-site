@@ -11,6 +11,9 @@ import { HomeConsultationClient } from "@/components/home/HomeConsultationClient
 import { ContactMap } from "@/components/home/ContactMap";
 import { HomeFaq } from "@/components/home/HomeFaq";
 
+// The blog preview reads published posts: refresh the page at most every 5 minutes.
+export const revalidate = 300;
+
 export default function HomePage() {
   return (
     <>

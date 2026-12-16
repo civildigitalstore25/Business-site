@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma";
 import { authRouter } from "../modules/auth/auth.routes";
+import { blogRouter } from "../modules/blog/blog.routes";
 import { documentsRouter } from "../modules/documents/documents.routes";
 import { departmentsRouter } from "../modules/departments/departments.routes";
 import { employeesRouter } from "../modules/employees/employees.routes";
@@ -16,6 +17,7 @@ apiRouter.get("/health", async (_req, res) => {
 });
 
 apiRouter.use("/auth", authRouter);
+apiRouter.use("/blog", blogRouter);
 apiRouter.use("/dashboard", dashboardRouter);
 apiRouter.use("/departments", departmentsRouter);
 apiRouter.use("/documents", documentsRouter);

@@ -34,6 +34,7 @@ model User {
   auditLogs      AuditLog[]
   notifications  Notification[]
   employee       Employee?
+  blogPosts      BlogPost[]
 
   @@map("users")
 }
@@ -380,4 +381,53 @@ model Payslip {
 
   @@unique([employeeId, periodYear, periodMonth])
   @@map("payslips")
+}
+
+// ───────────────────────────── Website blog ─────────────────────────────
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+}
+
+/// Website blog post. Only PUBLISHED posts are ever served to the public site.
+/// `content` is sanitised HTML from the admin rich text editor.
+model BlogPost {
+  id              String     @id @default(uuid()) @db.Uuid
+  slug            String     @unique
+  title           String
+  excerpt         String
+  content         String
+  featuredImageId String?    @unique @map("featured_image_id") @db.Uuid
+  category        String?
+  tags            String[]   @default([])
+  seoTitle        String?    @map("seo_title")
+  seoDescription  String?    @map("seo_description")
+  status          BlogStatus @default(DRAFT)
+  /// Set on first publish and kept if the post is unpublished and published again.
+  publishedAt     DateTime?  @map("published_at")
+  authorId        String?    @map("author_id") @db.Uuid
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  author        User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  featuredImage BlogImage? @relation(fields: [featuredImageId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@map("blog_posts")
+}
+
+/// Uploaded blog images, stored in the database so they survive serverless deploys.
+model BlogImage {
+  id          String   @id @default(uuid()) @db.Uuid
+  mimeType    String   @map("mime_type")
+  size        Int
+  data        Bytes
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  post BlogPost?
+
+  @@map("blog_images")
 }

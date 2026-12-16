@@ -266,3 +266,39 @@ export interface DocumentCreated {
   /** Payslips only: true when an existing payslip for that month was replaced. */
   replaced?: boolean;
 }
+
+// ───────────────────────────── Blog ─────────────────────────────
+
+/** A published post as the public website lists it. */
+export interface BlogPostSummary {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string | null;
+  tags: string[];
+  featuredImageUrl: string | null;
+  authorName: string | null;
+  publishedAt: string | null;
+  updatedAt: string;
+  readMinutes: number;
+}
+
+/** Full post: public detail page and admin preview. */
+export interface BlogPostDetail extends BlogPostSummary {
+  content: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
+  createdAt: string;
+}
+
+/** Admin edit form data. */
+export interface BlogPostAdmin extends BlogPostDetail {
+  featuredImageId: string | null;
+}
+
+export interface BlogImageUploaded {
+  id: string;
+  url: string;
+}

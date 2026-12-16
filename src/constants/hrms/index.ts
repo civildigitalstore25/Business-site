@@ -2,6 +2,7 @@ export * from "./api";
 export * from "./copy";
 export * from "./copy-employees";
 export * from "./copy-documents";
+export * from "./copy-blog";
 export * from "./document-text";
 export * from "./labels";
 export * from "./nav";

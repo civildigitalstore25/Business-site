@@ -39,8 +39,8 @@ export const NAV_LINKS: NavItem[] = [
       { label: "Tech Stack", href: ROUTES.techStack },
       { label: "How We Code", href: ROUTES.principles },
       { label: "Client Reviews", href: ROUTES.reviews },
-      { label: "Blog", href: ROUTES.blog },
     ],
   },
+  { label: "Blog", href: ROUTES.blog },
   { label: "About Us", href: ROUTES.about },
 ];

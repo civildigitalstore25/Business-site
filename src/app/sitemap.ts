@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
-import { SITE, BLOG_POSTS } from "@/constants";
+import { SITE } from "@/constants";
+import { getPublishedSlugs } from "@/lib/blog/public";
 
 const BASE = SITE.metadataBase;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Published blog posts come from the database; regenerate hourly.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = ["", "/services", "/courses", "/tech-stack", "/about", "/blog"].map((path) => ({
     url: `${BASE}${path}`,
     lastModified: new Date(),
@@ -11,9 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.8,
   }));
 
-  const blogPages = BLOG_POSTS.map((post) => ({
+  const posts = await getPublishedSlugs();
+  const blogPages = (posts.ok ? posts.data : []).map((post) => ({
     url: `${BASE}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: post.updatedAt,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
