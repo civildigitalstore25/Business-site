@@ -3,7 +3,10 @@ import type { NextConfig } from "next";
 // Optional external HRMS API origin (e.g. http://localhost:4000 in local dev or a separate API host).
 // When unset (such as on a single-project Vercel deployment), Next.js serves /api/v1/* directly
 // via src/app/api/v1/[[...path]]/route.ts using the same Express + Prisma backend.
-const HRMS_API_ORIGIN = (process.env.HRMS_API_ORIGIN ?? "").trim().replace(/\/+$/, "");
+const HRMS_API_ORIGIN_RAW = (process.env.HRMS_API_ORIGIN ?? "").trim().replace(/\/+$/, "");
+// A copied local origin would send live /api/v1 traffic to a machine that is not on Vercel.
+const HRMS_API_ORIGIN =
+  process.env.VERCEL && /localhost|127\.0\.0\.1/i.test(HRMS_API_ORIGIN_RAW) ? "" : HRMS_API_ORIGIN_RAW;
 
 const HRMS_EXTERNAL_PACKAGES = [
   "argon2",

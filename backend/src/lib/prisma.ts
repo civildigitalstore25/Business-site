@@ -6,14 +6,20 @@ function buildPgAdapterConfig(connectionString: string) {
   const url = new URL(connectionString);
   const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
   const sslMode = url.searchParams.get("sslmode");
-  const poolMax = process.env.VERCEL ? 3 : 10;
+  const poolMax = process.env.VERCEL ? 1 : 10;
+  const connectionTimeoutMillis = 10_000;
 
   // Supabase and managed PostgreSQL providers use TLS certs that can fail strict CA checks
   // under Node pg unless uselibpqcompat or rejectUnauthorized: false is configured.
   if (!isLocal && sslMode !== "disable" && sslMode !== "verify-full") {
-    return { connectionString, max: poolMax, ssl: { rejectUnauthorized: false } };
+    return {
+      connectionString,
+      max: poolMax,
+      connectionTimeoutMillis,
+      ssl: { rejectUnauthorized: false },
+    };
   }
-  return { connectionString, max: poolMax };
+  return { connectionString, max: poolMax, connectionTimeoutMillis };
 }
 
 const globalForPrisma = globalThis as typeof globalThis & {

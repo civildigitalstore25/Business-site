@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { resolveRuntimeDatabaseUrl } from "./database-url";
 
 const secret = z.string().min(32, "must be at least 32 characters");
 
@@ -18,28 +19,6 @@ function resolveCookieSecure(raw?: string, nodeEnv?: string): boolean {
   if (raw === "true") return true;
   if (raw === "false") return false;
   return nodeEnv === "production";
-}
-
-/** Encodes any raw '@' inside the DB password if the user pasted an unencoded URL. */
-function normalizeDatabaseUrl(raw?: string): string | undefined {
-  const trimmed = raw?.trim();
-  if (!trimmed) return undefined;
-  const schemeIdx = trimmed.indexOf("://");
-  if (schemeIdx === -1) return trimmed;
-  const rest = trimmed.slice(schemeIdx + 3);
-  const slashIdx = rest.indexOf("/");
-  const authority = slashIdx === -1 ? rest : rest.slice(0, slashIdx);
-  const lastAt = authority.lastIndexOf("@");
-  if (lastAt === -1) return trimmed;
-  const userInfo = authority.slice(0, lastAt);
-  const colonIdx = userInfo.indexOf(":");
-  if (colonIdx === -1) return trimmed;
-  const user = userInfo.slice(0, colonIdx);
-  const pass = userInfo.slice(colonIdx + 1);
-  if (!pass.includes("@")) return trimmed;
-  const safePass = pass.replace(/@/g, "%40");
-  const suffix = slashIdx === -1 ? "" : rest.slice(slashIdx);
-  return `${trimmed.slice(0, schemeIdx + 3)}${user}:${safePass}@${authority.slice(lastAt + 1)}${suffix}`;
 }
 
 const envSchema = z
@@ -82,7 +61,7 @@ function loadEnv(): Env {
 
   const parsed = envSchema.safeParse({
     ...process.env,
-    DATABASE_URL: normalizeDatabaseUrl(process.env.DATABASE_URL),
+    DATABASE_URL: resolveRuntimeDatabaseUrl(process.env.DATABASE_URL),
     APP_URL: resolveAppUrl(process.env.APP_URL),
     COOKIE_SECURE: resolveCookieSecure(process.env.COOKIE_SECURE, nodeEnv),
     TRUST_PROXY: trustProxy,
@@ -106,13 +85,20 @@ const configuredOrigins = env.CORS_ORIGINS.split(",")
   .map((o) => o.trim())
   .filter(Boolean);
 
-const defaultOrigins = [env.APP_URL];
+const productionSiteOrigins = ["https://tomscope.com", "https://www.tomscope.com"];
+const defaultOrigins = [env.APP_URL, ...productionSiteOrigins];
 if (process.env.VERCEL_URL) {
   const previewOrigin = `https://${process.env.VERCEL_URL}`;
   if (!defaultOrigins.includes(previewOrigin)) defaultOrigins.push(previewOrigin);
 }
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  const productionOrigin = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (!defaultOrigins.includes(productionOrigin)) defaultOrigins.push(productionOrigin);
+}
 
-export const corsOrigins = configuredOrigins.length > 0 ? configuredOrigins : defaultOrigins;
+export const corsOrigins = [
+  ...new Set([...(configuredOrigins.length > 0 ? configuredOrigins : defaultOrigins), ...productionSiteOrigins]),
+];
 
 export const isProduction = env.NODE_ENV === "production";
 export const isTest = env.NODE_ENV === "test";
