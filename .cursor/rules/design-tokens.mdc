@@ -8,7 +8,7 @@ alwaysApply: false
 
 ## Colors
 
-Never hardcode colors in components. Import from `@/lib/constants/colors` or use CSS variables from `globals.css` (`--color-brand-*`).
+Never hardcode colors in components. Import from `@/constants/colors` or use CSS variables from `globals.css` (`--color-brand-*`).
 
 Approved palette:
 - Background: `#0A0A0A`, `#111111`, `#1A1A1A`
@@ -20,7 +20,7 @@ Avoid bright colors, cartoon illustrations, and generic template aesthetics.
 
 ## Typography
 
-Never hardcode font families, sizes, or weights. Use `TYPO` / feature constants from `@/lib/constants/typography`. Do not use arbitrary `text-[…]` or inline font styles.
+Never hardcode font families, sizes, or weights. Use `TYPO` / feature constants from `@/constants/typography`. Do not use arbitrary `text-[…]` or inline font styles.
 
 ## Styling
 

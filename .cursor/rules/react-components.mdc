@@ -9,7 +9,7 @@ alwaysApply: false
 ## Structure
 
 - shadcn/ui primitives → `src/components/ui/`
-- Shared app components → `src/components/common/`
+- Shared app components → `src/components/shared/` (header/footer → `layout/`, animation wrappers → `motion/`, analytics/SEO → `seo/`)
 - Feature components → `src/components/<feature>/` (e.g. `home/`)
 
 ## Conventions

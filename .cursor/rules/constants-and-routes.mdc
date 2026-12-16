@@ -8,15 +8,15 @@ alwaysApply: false
 
 ## Copy and literals
 
-Never hardcode string/number literals for product UI (copy, labels, regex, dimensions, query keys, etc.) in `.tsx` files. Define them in `src/lib/constants/*.ts` and import via `@/lib/constants`.
+Never hardcode string/number literals for product UI (copy, labels, regex, dimensions, query keys, etc.) in `.tsx` files. Define them in `src/constants/*.ts` and import via `@/constants`.
 
 ## Routes
 
-Never hardcode in-app URL paths in components. Use `src/lib/constants/routes.ts` (`ROUTES`) and route helpers.
+Never hardcode in-app URL paths in components. Use `src/constants/routes.ts` (`ROUTES`) and route helpers.
 
 ## Assets
 
-Never hardcode public asset paths. Import from `src/lib/constants/assets.ts` (`PUBLIC_ASSETS`, etc.).
+Never hardcode public asset paths. Import from `src/constants/assets.ts` (`PUBLIC_ASSETS`, etc.).
 
 ## Example
 
@@ -25,7 +25,7 @@ Never hardcode public asset paths. Import from `src/lib/constants/assets.ts` (`P
 <Link href="/consultation">Get Free Consultation</Link>
 
 // ✅ GOOD
-import { ROUTES } from "@/lib/constants";
-import { HOME_HERO } from "@/lib/constants/home";
+import { ROUTES } from "@/constants";
+import { HOME_HERO } from "@/constants/home";
 <Link href={ROUTES.consultation}>{HOME_HERO.primaryCta}</Link>
 ```
