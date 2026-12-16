@@ -1,8 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/hrms/common/Panel";
 import { EmptyState } from "@/components/hrms/common/StateViews";
-import { HRMS_COPY } from "@/lib/constants/hrms";
-import { AUDIT_ACTION_LABELS, labelFor } from "@/lib/constants/hrms/labels";
+import { HRMS_COPY } from "@/constants/hrms";
+import { AUDIT_ACTION_LABELS, labelFor } from "@/constants/hrms/labels";
 import { formatDate } from "@/lib/hrms/format";
 import type { ActivityListProps, ListRowProps, PeopleListProps, RecentJoinersProps } from "@/types/hrms";
 

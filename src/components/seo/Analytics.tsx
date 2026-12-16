@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import posthog from "posthog-js";
-import { GA_MEASUREMENT_ID } from "@/lib/constants";
+import { GA_MEASUREMENT_ID } from "@/constants";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || GA_MEASUREMENT_ID;
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;

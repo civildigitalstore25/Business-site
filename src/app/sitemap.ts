@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE, BLOG_POSTS } from "@/lib/constants";
+import { SITE, BLOG_POSTS } from "@/constants";
 
 const BASE = SITE.metadataBase;
 

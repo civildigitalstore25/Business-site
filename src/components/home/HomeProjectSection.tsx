@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { PROJECTS, PROJECTS_SECTION } from "@/lib/constants";
-import { MotionSection } from "@/components/common/MotionSection";
+import { PROJECTS, PROJECTS_SECTION } from "@/constants";
+import { MotionSection } from "@/components/motion/MotionSection";
 import { ProjectSpotlight } from "@/components/home/ProjectSpotlight";
 import { ProjectGallery } from "@/components/home/ProjectGallery";
 

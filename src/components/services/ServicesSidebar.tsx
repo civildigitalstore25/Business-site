@@ -1,8 +1,8 @@
 "use client";
 
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import { useEffect, useState } from "react";
-import { ROUTES, SERVICES_LIST } from "@/lib/constants";
+import { ROUTES, SERVICES_LIST } from "@/constants";
 import { cn } from "@/lib/utils";
 
 export function ServicesSidebar() {

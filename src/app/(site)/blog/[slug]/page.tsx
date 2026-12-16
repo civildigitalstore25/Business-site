@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { BLOG_POSTS, getBlogPost, ROUTES } from "@/lib/constants";
+import { BLOG_POSTS, getBlogPost, ROUTES } from "@/constants";
 
 type Props = { params: Promise<{ slug: string }> };
 

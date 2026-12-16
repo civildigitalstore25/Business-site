@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/hrms/common/StateViews";
-import { DOCUMENTS_COPY, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY, HRMS_ROUTES } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import type { DocumentPageProps } from "@/types/hrms";
 

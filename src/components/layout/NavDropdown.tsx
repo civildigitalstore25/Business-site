@@ -1,10 +1,10 @@
 "use client";
 
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { NavChild } from "@/lib/constants/nav";
+import type { NavChild } from "@/constants/nav";
 
 type NavDropdownProps = {
   label: string;

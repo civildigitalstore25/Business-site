@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT } from "@/constants";
 
 // Ensure the API key exists
 const apiKey = process.env.GEMINI_API_KEY;

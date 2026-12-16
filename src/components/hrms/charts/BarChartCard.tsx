@@ -3,8 +3,8 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Panel } from "@/components/hrms/common/Panel";
 import { EmptyState } from "@/components/hrms/common/StateViews";
-import { CHART_TOKENS, HRMS_COPY } from "@/lib/constants/hrms";
-import { labelFor } from "@/lib/constants/hrms/labels";
+import { CHART_TOKENS, HRMS_COPY } from "@/constants/hrms";
+import { labelFor } from "@/constants/hrms/labels";
 import type { ChartCardProps } from "@/types/hrms";
 import { ChartTooltip } from "./ChartTooltip";
 import { DataTableSr } from "./DataTableSr";

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { HERO_CAROUSEL } from "@/lib/constants";
-import { ANIMATION_EASE } from "@/lib/constants/animations";
+import { HERO_CAROUSEL } from "@/constants";
+import { ANIMATION_EASE } from "@/constants/animations";
 import { cn } from "@/lib/utils";
 import { HeroBannerSlide } from "@/components/home/HeroBannerSlide";
 import type { HeroBannerCarouselProps } from "@/types";

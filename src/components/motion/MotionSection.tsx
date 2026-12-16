@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
 import { cn } from "@/lib/utils";
 import type { MotionSectionProps } from "@/types/ui/motion";
 

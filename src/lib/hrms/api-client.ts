@@ -1,5 +1,5 @@
 import { getHrmsApiBaseUrl } from "@/lib/env";
-import { HRMS_API, HRMS_COPY, HRMS_CSRF } from "@/lib/constants/hrms";
+import { HRMS_API, HRMS_COPY, HRMS_CSRF } from "@/constants/hrms";
 import type { ApiResponse, PaginationMeta } from "@/types/hrms";
 
 export class ApiError extends Error {

@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Blocks, Database, Globe, Server, Wrench } from "lucide-react";
-import { COURSE_PAGE_COPY, COURSE_TECH_GROUPS } from "@/lib/constants/courses";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
-import { MotionSection } from "@/components/common/MotionSection";
+import { COURSE_PAGE_COPY, COURSE_TECH_GROUPS } from "@/constants/courses";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
+import { MotionSection } from "@/components/motion/MotionSection";
 import { CourseTechIcon } from "@/components/courses/CourseTechIcon";
 import type { TechGroupId } from "@/types/courses";
 

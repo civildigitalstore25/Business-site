@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Clock, Code2, Layers, Sparkles } from "lucide-react";
-import { COURSE_PAGE_COPY, HERO_COURSE_OPTIONS } from "@/lib/constants/courses";
+import { COURSE_PAGE_COPY, HERO_COURSE_OPTIONS } from "@/constants/courses";
 import { scrollToSectionId } from "@/lib/scroll-to-section";
 import type { CourseHeroSectionProps } from "@/types/courses";
 

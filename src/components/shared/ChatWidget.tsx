@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, X, Send, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
-import { PUBLIC_ASSETS } from "@/lib/constants";
+import { PUBLIC_ASSETS } from "@/constants";
 
 interface Message {
   id: string;

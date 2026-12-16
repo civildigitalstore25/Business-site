@@ -3,9 +3,9 @@ import {
   Briefcase, Globe, Smartphone, Server, Search, GitBranch,
   MessageCircle, Mail, ShieldCheck, ArrowRight,
 } from "lucide-react";
-import { HOME_SERVICES } from "@/lib/constants";
-import { MotionSection } from "@/components/common/MotionSection";
-import { MotionStagger, MotionStaggerItem } from "@/components/common/MotionStagger";
+import { HOME_SERVICES } from "@/constants";
+import { MotionSection } from "@/components/motion/MotionSection";
+import { MotionStagger, MotionStaggerItem } from "@/components/motion/MotionStagger";
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   Briefcase, Globe, Smartphone, Server, Search, GitBranch, MessageCircle, Mail, ShieldCheck,

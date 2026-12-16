@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { PUBLIC_ASSETS, ROUTES, SITE } from "@/lib/constants";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { PUBLIC_ASSETS, ROUTES, SITE } from "@/constants";
+import { HRMS_COPY } from "@/constants/hrms";
 import type { AuthCardProps } from "@/types/hrms";
 
 const LOGO_SIZE = 40;

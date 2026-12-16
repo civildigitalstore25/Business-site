@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GOOGLE_FONTS, PUBLIC_ASSETS, SITE } from "@/lib/constants";
+import { GOOGLE_FONTS, PUBLIC_ASSETS, SITE } from "@/constants";
 import "./globals.css";
 
 export const metadata: Metadata = {

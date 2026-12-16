@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { SITE } from "@/lib/constants";
+import { SITE } from "@/constants";
 import { buildCourseLeadEmailHtml } from "@/lib/email/course-lead-template";
 import {
   isValidEmail,

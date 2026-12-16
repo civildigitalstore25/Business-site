@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { FullPageLoader } from "@/components/hrms/common/StateViews";
 import { SessionGuard } from "@/components/hrms/auth/SessionGuard";
 import { useSession } from "@/hooks/hrms/useSession";
-import { ADMIN_NAV, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { ADMIN_NAV, HRMS_ROUTES } from "@/constants/hrms";
 import { canUseAdminConsole } from "@/lib/hrms/permissions";
 
 function Redirector() {

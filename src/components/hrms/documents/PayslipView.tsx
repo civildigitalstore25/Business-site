@@ -1,4 +1,4 @@
-import { DOCUMENT_TEXT } from "@/lib/constants/hrms";
+import { DOCUMENT_TEXT } from "@/constants/hrms";
 import { formatInr, formatLongMonth, formatSlashDate } from "@/lib/hrms/format";
 import type { PayslipViewProps } from "@/types/hrms";
 import { DocumentSheet } from "./DocumentSheet";

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, SITE } from "@/constants";
 import { buildConsultationEmailHtml } from "@/lib/email/consultation-template";
 
 type ConsultationBody = {

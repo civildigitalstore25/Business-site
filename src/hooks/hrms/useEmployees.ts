@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { HRMS_API, HRMS_QUERY_KEYS } from "@/lib/constants/hrms";
+import { HRMS_API, HRMS_QUERY_KEYS } from "@/constants/hrms";
 import { api } from "@/lib/hrms/api-client";
 import type {
   CreateEmployeeInput,

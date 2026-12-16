@@ -3,7 +3,7 @@
 import { Controller, useWatch } from "react-hook-form";
 import { FormField } from "@/components/hrms/common/FormField";
 import { SelectField } from "@/components/hrms/common/SelectField";
-import { DOCUMENTS_COPY, EMPLOYMENT_TYPE_LABELS } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY, EMPLOYMENT_TYPE_LABELS } from "@/constants/hrms";
 import { formatInr } from "@/lib/hrms/format";
 import type { OfferLetterFieldsProps, OfferLetterInput } from "@/types/hrms";
 import { asNumber, FormSection, TextAreaField } from "./FormBits";

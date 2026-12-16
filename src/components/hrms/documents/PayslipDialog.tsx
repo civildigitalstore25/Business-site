@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ErrorState } from "@/components/hrms/common/StateViews";
 import { useGeneratePayslip, useSalaryRates } from "@/hooks/hrms/useDocuments";
-import { DOCUMENTS_COPY, EMPLOYEES_COPY, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY, EMPLOYEES_COPY, HRMS_ROUTES } from "@/constants/hrms";
 import { ApiError, errorMessage } from "@/lib/hrms/api-client";
 import { lastDayOfMonth, todayIso } from "@/lib/hrms/format";
 import type { DocumentDialogProps, PayslipFormProps, PayslipInput } from "@/types/hrms";

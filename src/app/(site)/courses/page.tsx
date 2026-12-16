@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PUBLIC_ASSETS, SITE } from "@/lib/constants";
+import { PUBLIC_ASSETS, SITE } from "@/constants";
 import { CourseLandingClient } from "@/components/courses/CourseLandingClient";
 
 const COURSE_PAGE_TITLE = `Full Stack Development Courses | ${SITE.name}`;

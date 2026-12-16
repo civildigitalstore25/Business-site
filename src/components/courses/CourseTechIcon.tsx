@@ -1,6 +1,6 @@
 "use client";
 
-import { TechLogo } from "@/components/common/TechLogo";
+import { TechLogo } from "@/components/shared/TechLogo";
 import type { CourseTechIconProps } from "@/types/courses";
 
 function JotaiBrandIcon() {

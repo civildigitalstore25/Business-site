@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { HOME_HERO, HOME_STATS } from "@/lib/constants";
-import { SectionLink } from "@/components/common/SectionLink";
-import { MotionSection } from "@/components/common/MotionSection";
-import { MotionStagger, MotionStaggerItem } from "@/components/common/MotionStagger";
+import { HOME_HERO, HOME_STATS } from "@/constants";
+import { SectionLink } from "@/components/shared/SectionLink";
+import { MotionSection } from "@/components/motion/MotionSection";
+import { MotionStagger, MotionStaggerItem } from "@/components/motion/MotionStagger";
 
 export function HomeHero() {
   return (

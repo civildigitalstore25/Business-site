@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useDeleteEmployee } from "@/hooks/hrms/useEmployees";
-import { EMPLOYEES_COPY } from "@/lib/constants/hrms";
+import { EMPLOYEES_COPY } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import type { DeleteEmployeeDialogProps, InfoTileProps, LoginCreatedDialogProps } from "@/types/hrms";
 

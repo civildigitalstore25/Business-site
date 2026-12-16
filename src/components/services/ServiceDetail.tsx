@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { SERVICES_LIST } from "@/lib/constants";
+import type { SERVICES_LIST } from "@/constants";
 
 type Service = (typeof SERVICES_LIST)[number];
 

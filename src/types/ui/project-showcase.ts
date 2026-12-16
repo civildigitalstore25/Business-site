@@ -1,4 +1,4 @@
-import type { ProjectItem } from "@/lib/constants/projects";
+import type { ProjectItem } from "@/constants/projects";
 
 export type ProjectSpotlightProps = {
   project: ProjectItem;

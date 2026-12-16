@@ -1,4 +1,4 @@
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, SITE } from "@/constants";
 import type { CourseLeadPayload } from "@/types/courses";
 
 function escapeHtml(value: string) {

@@ -1,7 +1,7 @@
 "use client";
 
-import { COURSE_CARDS, COURSE_PAGE_COPY } from "@/lib/constants/courses";
-import { MotionSection } from "@/components/common/MotionSection";
+import { COURSE_CARDS, COURSE_PAGE_COPY } from "@/constants/courses";
+import { MotionSection } from "@/components/motion/MotionSection";
 import { CourseCard } from "@/components/courses/CourseCard";
 import type { CourseSelectionSectionProps } from "@/types/courses";
 

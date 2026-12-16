@@ -9,8 +9,8 @@ import {
   ExternalLink,
   Globe,
 } from "lucide-react";
-import { SectionLink } from "@/components/common/SectionLink";
-import { PROJECTS_SECTION, ROUTES } from "@/lib/constants";
+import { SectionLink } from "@/components/shared/SectionLink";
+import { PROJECTS_SECTION, ROUTES } from "@/constants";
 import type { ProjectSpotlightProps } from "@/types/ui/project-showcase";
 
 export function ProjectSpotlight({

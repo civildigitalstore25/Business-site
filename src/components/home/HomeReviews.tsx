@@ -1,9 +1,9 @@
 "use client";
 
 import { Star, Quote } from "lucide-react";
-import { CLIENT_REVIEWS } from "@/lib/constants";
-import { MotionSection } from "@/components/common/MotionSection";
-import { ScrollRow, ScrollRowItem } from "@/components/common/ScrollRow";
+import { CLIENT_REVIEWS } from "@/constants";
+import { MotionSection } from "@/components/motion/MotionSection";
+import { ScrollRow, ScrollRowItem } from "@/components/shared/ScrollRow";
 
 function ReviewCard({ review }: { review: (typeof CLIENT_REVIEWS)[number] }) {
   return (

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ErrorState } from "@/components/hrms/common/StateViews";
 import { useCreateEmployee, useEmployee, useEmployeeFormOptions, useUpdateEmployee } from "@/hooks/hrms/useEmployees";
-import { EMPLOYEES_COPY } from "@/lib/constants/hrms";
+import { EMPLOYEES_COPY } from "@/constants/hrms";
 import { ApiError, errorMessage } from "@/lib/hrms/api-client";
 import type { CreateEmployeeInput, EmployeeDetail, EmployeeFormBodyProps, EmployeeFormDialogProps } from "@/types/hrms";
 import { EmployeeFormFields } from "./EmployeeFormFields";

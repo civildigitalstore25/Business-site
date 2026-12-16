@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, FolderGit2, Sparkles } from "lucide-react";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
 import type { CourseCardProps } from "@/types/courses";
 
 export function CourseCard({

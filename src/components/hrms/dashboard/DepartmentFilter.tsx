@@ -2,7 +2,7 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDepartments } from "@/hooks/hrms/useDashboard";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 import type { DepartmentFilterProps } from "@/types/hrms";
 
 const ALL = "all";

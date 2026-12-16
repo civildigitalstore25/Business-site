@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { COUNTER } from "@/lib/constants/animations";
+import { COUNTER } from "@/constants/animations";
 
 export function useAnimatedCounter(
   target: number,

@@ -11,7 +11,7 @@ import { OfferLetterDialog } from "@/components/hrms/documents/OfferLetterDialog
 import { PayslipDialog } from "@/components/hrms/documents/PayslipDialog";
 import { useEmployeeFormOptions, useEmployeeList } from "@/hooks/hrms/useEmployees";
 import { useSession } from "@/hooks/hrms/useSession";
-import { EMPLOYEES_COPY as C } from "@/lib/constants/hrms";
+import { EMPLOYEES_COPY as C } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import { hasAnyPermission } from "@/lib/hrms/permissions";
 import type {

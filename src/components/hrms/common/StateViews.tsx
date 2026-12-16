@@ -1,6 +1,6 @@
 import { AlertTriangle, Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 import type { EmptyStateProps, ErrorStateProps } from "@/types/hrms";
 
 export function EmptyState({ title, body, icon: Icon = Inbox, action }: EmptyStateProps) {

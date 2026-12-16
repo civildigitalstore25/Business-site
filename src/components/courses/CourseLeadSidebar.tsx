@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, Mail, Phone, ShieldCheck } from "lucide-react";
-import { CONTACT } from "@/lib/constants";
-import { COURSE_PAGE_COPY } from "@/lib/constants/courses";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
+import { CONTACT } from "@/constants";
+import { COURSE_PAGE_COPY } from "@/constants/courses";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
 
 export function CourseLeadSidebar() {
   const { leadForm } = COURSE_PAGE_COPY;

@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { TechLogo } from "@/components/common/TechLogo";
-import { TECH_CATEGORIES, TECH_STACK, type TechCategory } from "@/lib/constants";
-import { FRAMER_VIEWPORT, STAGGER_CHILDREN } from "@/lib/constants/animations";
+import { TechLogo } from "@/components/shared/TechLogo";
+import { TECH_CATEGORIES, TECH_STACK, type TechCategory } from "@/constants";
+import { FRAMER_VIEWPORT, STAGGER_CHILDREN } from "@/constants/animations";
 
 const CATEGORY_COLORS: Record<string, string> = {
   Frontend: "bg-blue-50 text-blue-700 border-blue-200",

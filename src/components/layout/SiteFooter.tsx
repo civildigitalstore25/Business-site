@@ -1,4 +1,4 @@
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import Image from "next/image";
 import { Lock, Mail, Phone } from "lucide-react";
 import {
@@ -10,9 +10,9 @@ import {
   FOOTER_EXPLORE,
   FOOTER_COMPANY,
   FOOTER_MOBILE_QUICK,
-} from "@/lib/constants";
-import { SocialIcons } from "@/components/common/SocialIcons";
-import { FooterMobileSection } from "@/components/common/FooterMobileSection";
+} from "@/constants";
+import { SocialIcons } from "@/components/shared/SocialIcons";
+import { FooterMobileSection } from "@/components/layout/FooterMobileSection";
 
 function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (

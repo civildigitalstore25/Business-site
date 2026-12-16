@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 import type { HrmsShellProps } from "@/types/hrms";
 import { NotificationBell } from "./NotificationBell";
 import { SidebarNav } from "./SidebarNav";

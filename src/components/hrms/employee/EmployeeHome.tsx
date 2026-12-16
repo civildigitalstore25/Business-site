@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/hrms/common/PageHeader";
 import { Panel } from "@/components/hrms/common/Panel";
 import { useSession } from "@/hooks/hrms/useSession";
-import { HRMS_COPY, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { HRMS_COPY, HRMS_ROUTES } from "@/constants/hrms";
 import { formatDate } from "@/lib/hrms/format";
 import type { InfoTileProps } from "@/types/hrms";
 

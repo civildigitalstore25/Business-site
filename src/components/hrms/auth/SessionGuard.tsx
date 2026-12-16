@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState, ErrorState, FullPageLoader } from "@/components/hrms/common/StateViews";
 import { useSession } from "@/hooks/hrms/useSession";
-import { HRMS_COPY, HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { HRMS_COPY, HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import { hasAnyPermission } from "@/lib/hrms/permissions";
 import type { SessionGuardProps } from "@/types/hrms";

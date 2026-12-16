@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useLogout, useSession } from "@/hooks/hrms/useSession";
-import { ADMIN_NAV, HRMS_COPY, HRMS_ROUTES, ROLE_LABELS } from "@/lib/constants/hrms";
+import { ADMIN_NAV, HRMS_COPY, HRMS_ROUTES, ROLE_LABELS } from "@/constants/hrms";
 import { canUseAdminConsole, fullName, initials } from "@/lib/hrms/permissions";
 
 export function UserMenu() {

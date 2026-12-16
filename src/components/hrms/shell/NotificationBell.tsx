@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useMarkNotificationRead, useNotifications } from "@/hooks/hrms/useNotifications";
-import { HRMS_COPY, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { HRMS_COPY, HRMS_ROUTES } from "@/constants/hrms";
 import { formatDate } from "@/lib/hrms/format";
 import { cn } from "@/lib/utils";
 

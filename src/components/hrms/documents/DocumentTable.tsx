@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DOCUMENTS_COPY as C, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY as C, HRMS_ROUTES } from "@/constants/hrms";
 import { formatDate, formatInr, formatLongMonth } from "@/lib/hrms/format";
 import type { DocumentListItem, DocumentTableProps } from "@/types/hrms";
 

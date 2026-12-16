@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
-import { BLOG_POSTS } from "@/lib/constants";
+import { BLOG_POSTS } from "@/constants";
 
 export const metadata = {
   title: "Blog | Tomscope",

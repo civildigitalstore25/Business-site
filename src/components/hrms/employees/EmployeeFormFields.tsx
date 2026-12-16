@@ -9,7 +9,7 @@ import {
   EMPLOYMENT_TYPE_LABELS,
   GENDER_LABELS,
   WORK_ARRANGEMENT_LABELS,
-} from "@/lib/constants/hrms";
+} from "@/constants/hrms";
 import type { CreateEmployeeInput, EmployeeFormFieldsProps, OptionItem, SelectOption } from "@/types/hrms";
 
 const F = EMPLOYEES_COPY.form;

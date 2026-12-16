@@ -1,4 +1,4 @@
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, SITE } from "@/constants";
 
 export type ConsultationEmailFields = {
   fullName: string;

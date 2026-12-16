@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
 import { submitCourseLead } from "@/lib/services/course-leads";
 import { normalizeIndianMobile, validateCourseLeadForm } from "@/lib/validation/course-lead";
 import { CourseLeadSidebar } from "@/components/courses/CourseLeadSidebar";

@@ -6,7 +6,7 @@ import { AuthCard } from "@/components/hrms/auth/AuthCard";
 import { ChangePasswordForm } from "@/components/hrms/auth/ChangePasswordForm";
 import { FullPageLoader } from "@/components/hrms/common/StateViews";
 import { useSession } from "@/hooks/hrms/useSession";
-import { HRMS_COPY, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { HRMS_COPY, HRMS_ROUTES } from "@/constants/hrms";
 
 const COPY = HRMS_COPY.changePassword;
 

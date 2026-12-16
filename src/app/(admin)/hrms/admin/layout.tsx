@@ -1,6 +1,6 @@
 import { SessionGuard } from "@/components/hrms/auth/SessionGuard";
 import { HrmsShell } from "@/components/hrms/shell/HrmsShell";
-import { ADMIN_CONSOLE_PERMISSIONS } from "@/lib/constants/hrms";
+import { ADMIN_CONSOLE_PERMISSIONS } from "@/constants/hrms";
 
 export default function AdminLayout({ children }: LayoutProps<"/hrms/admin">) {
   return (

@@ -1,9 +1,9 @@
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import { ArrowRight, CheckCircle2, Target, Compass } from "lucide-react";
 import {
   ABOUT_HERO, ABOUT_STATS, ABOUT_VISION, ABOUT_MISSION,
   ABOUT_VALUES, ABOUT_EXPERTISE, DEVELOPMENT_PRINCIPLES, ROUTES,
-} from "@/lib/constants";
+} from "@/constants";
 
 export const metadata = {
   title: "About Us | Tomscope",

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/hrms/common/FormField";
 import { AuthCard } from "@/components/hrms/auth/AuthCard";
 import { useLogin, useSession } from "@/hooks/hrms/useSession";
-import { HRMS_COPY, HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/lib/constants/hrms";
+import { HRMS_COPY, HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import type { LoginInput } from "@/types/hrms";
 

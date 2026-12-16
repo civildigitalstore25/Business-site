@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/hrms/common/PageHeader";
 import { StatCard } from "@/components/hrms/common/StatCard";
 import { ErrorState } from "@/components/hrms/common/StateViews";
 import { useDashboardOverview } from "@/hooks/hrms/useDashboard";
-import { EMPLOYMENT_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, HRMS_COPY } from "@/lib/constants/hrms";
+import { EMPLOYMENT_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, HRMS_COPY } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { DepartmentFilter } from "./DepartmentFilter";

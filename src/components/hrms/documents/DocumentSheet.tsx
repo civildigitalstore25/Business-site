@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { DOCUMENT_TEXT } from "@/lib/constants/hrms";
+import { DOCUMENT_TEXT } from "@/constants/hrms";
 import type { DocumentSheetProps, LetterheadProps } from "@/types/hrms";
 
 const LOGO_SRC = "/logo.jpg";

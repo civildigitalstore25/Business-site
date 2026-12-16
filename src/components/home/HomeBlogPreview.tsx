@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
-import { BLOG_POSTS, ROUTES } from "@/lib/constants";
-import { MotionSection } from "@/components/common/MotionSection";
-import { ScrollRow, ScrollRowItem } from "@/components/common/ScrollRow";
+import { BLOG_POSTS, ROUTES } from "@/constants";
+import { MotionSection } from "@/components/motion/MotionSection";
+import { ScrollRow, ScrollRowItem } from "@/components/shared/ScrollRow";
 
 function BlogCard({ post }: { post: (typeof BLOG_POSTS)[number] }) {
   return (

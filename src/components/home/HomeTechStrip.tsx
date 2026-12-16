@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TechLogo } from "@/components/common/TechLogo";
-import { MotionSection } from "@/components/common/MotionSection";
-import { ScrollRow, ScrollRowItem } from "@/components/common/ScrollRow";
-import { ROUTES, TECH_GROUPS, TECH_STACK } from "@/lib/constants";
+import { TechLogo } from "@/components/shared/TechLogo";
+import { MotionSection } from "@/components/motion/MotionSection";
+import { ScrollRow, ScrollRowItem } from "@/components/shared/ScrollRow";
+import { ROUTES, TECH_GROUPS, TECH_STACK } from "@/constants";
 
 function findTech(name: string) {
   return TECH_STACK.find((t) => t.name === name);

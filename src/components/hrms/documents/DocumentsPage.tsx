@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/hrms/common/PageHeader";
 import { SelectField } from "@/components/hrms/common/SelectField";
 import { EmptyState, ErrorState } from "@/components/hrms/common/StateViews";
 import { useDeleteDocument, useDocumentList } from "@/hooks/hrms/useDocuments";
-import { DOCUMENTS_COPY as C } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY as C } from "@/constants/hrms";
 import { errorMessage } from "@/lib/hrms/api-client";
 import type {
   DeleteDocumentDialogProps,

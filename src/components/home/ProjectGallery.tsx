@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PROJECTS_SECTION } from "@/lib/constants";
+import { PROJECTS_SECTION } from "@/constants";
 import type { ProjectGalleryProps } from "@/types/ui/project-showcase";
 
 export function ProjectGallery({ projects, activeId, onSelect }: ProjectGalleryProps) {

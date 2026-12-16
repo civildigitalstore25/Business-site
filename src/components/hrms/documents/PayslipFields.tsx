@@ -2,7 +2,7 @@
 
 import { useWatch } from "react-hook-form";
 import { FormField } from "@/components/hrms/common/FormField";
-import { DOCUMENTS_COPY } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY } from "@/constants/hrms";
 import { daysInMonth, formatInr, lastDayOfMonth } from "@/lib/hrms/format";
 import type { PayslipFieldsProps } from "@/types/hrms";
 import { asNumber, FormSection } from "./FormBits";

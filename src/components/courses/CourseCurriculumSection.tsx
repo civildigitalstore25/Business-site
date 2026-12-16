@@ -4,8 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpenCheck, CheckCircle2, ChevronDown, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { COURSE_PAGE_COPY, DETAILED_CURRICULUM } from "@/lib/constants/courses";
-import { MotionSection } from "@/components/common/MotionSection";
+import { COURSE_PAGE_COPY, DETAILED_CURRICULUM } from "@/constants/courses";
+import { MotionSection } from "@/components/motion/MotionSection";
 import type { CourseCurriculumSectionProps, CourseLevel } from "@/types/courses";
 
 const INITIAL_OPEN_BY_LEVEL: Record<CourseLevel, string[]> = {

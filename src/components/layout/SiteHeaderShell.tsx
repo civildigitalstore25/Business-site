@@ -1,5 +1,5 @@
-import { SectionLink as Link } from "@/components/common/SectionLink";
-import { ROUTES, NAV_LINKS, SITE } from "@/lib/constants";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
+import { ROUTES, NAV_LINKS, SITE } from "@/constants";
 
 /** Static header placeholder — same layout, no interactive buttons (SSR / pre-hydration). */
 export function SiteHeaderShell() {

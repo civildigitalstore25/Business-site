@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Panel } from "@/components/hrms/common/Panel";
-import { CHART_TOKENS } from "@/lib/constants/hrms";
+import { CHART_TOKENS } from "@/constants/hrms";
 import { formatMonth } from "@/lib/hrms/format";
 import type { TrendChartProps } from "@/types/hrms";
 import { ChartTooltip } from "./ChartTooltip";

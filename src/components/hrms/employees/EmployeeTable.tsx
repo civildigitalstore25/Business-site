@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DOCUMENTS_COPY, EMPLOYEES_COPY as C, EMPLOYMENT_STATUS_LABELS, labelFor } from "@/lib/constants/hrms";
+import { DOCUMENTS_COPY, EMPLOYEES_COPY as C, EMPLOYMENT_STATUS_LABELS, labelFor } from "@/constants/hrms";
 import { formatDate } from "@/lib/hrms/format";
 import type { EmployeeTableProps, StatusBadgeProps } from "@/types/hrms";
 

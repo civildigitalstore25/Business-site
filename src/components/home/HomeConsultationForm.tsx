@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import { PROJECT_TYPES } from "@/lib/constants";
-import { FRAMER_VIEWPORT } from "@/lib/constants/animations";
+import { PROJECT_TYPES } from "@/constants";
+import { FRAMER_VIEWPORT } from "@/constants/animations";
 import { ConsultationFormField } from "@/components/home/ConsultationFormField";
 import { ConsultationStepIndicator } from "@/components/home/ConsultationStepIndicator";
 

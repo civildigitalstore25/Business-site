@@ -1,7 +1,7 @@
 import { ChangePasswordForm } from "@/components/hrms/auth/ChangePasswordForm";
 import { PageHeader } from "@/components/hrms/common/PageHeader";
 import { Panel } from "@/components/hrms/common/Panel";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 
 export function AccountSettings() {
   return (

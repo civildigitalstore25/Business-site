@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { DepartmentFilter } from "@/components/hrms/dashboard/DepartmentFilter";
 import { SelectField } from "@/components/hrms/common/SelectField";
-import { EMPLOYEES_COPY as C, EMPLOYMENT_STATUS_LABELS } from "@/lib/constants/hrms";
+import { EMPLOYEES_COPY as C, EMPLOYMENT_STATUS_LABELS } from "@/constants/hrms";
 import type { EmployeeToolbarProps } from "@/types/hrms";
 
 const SEARCH_DEBOUNCE_MS = 300;

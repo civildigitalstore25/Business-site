@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
-import { HRMS_QUERY_DEFAULTS } from "@/lib/constants/hrms";
+import { HRMS_QUERY_DEFAULTS } from "@/constants/hrms";
 import { ApiError } from "@/lib/hrms/api-client";
 import type { ChildrenProps } from "@/types/hrms";
 

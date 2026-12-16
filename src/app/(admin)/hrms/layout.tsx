@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HrmsProviders } from "@/components/hrms/providers/HrmsProviders";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 
 export const metadata: Metadata = {
   title: HRMS_COPY.metaTitle,

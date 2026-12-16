@@ -4,7 +4,7 @@ import {
   EXPERIENCE_OPTIONS,
   LEARNING_MODE_OPTIONS,
   QUALIFICATION_OPTIONS,
-} from "@/lib/constants/courses";
+} from "@/constants/courses";
 import { CourseLeadField } from "@/components/courses/CourseLeadField";
 import type { CourseLeadErrors, CourseLeadFormValues } from "@/types/courses";
 

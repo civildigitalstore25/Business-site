@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FRAMER_VIEWPORT, STAGGER_CHILDREN } from "@/lib/constants/animations";
+import { FRAMER_VIEWPORT, STAGGER_CHILDREN } from "@/constants/animations";
 import { cn } from "@/lib/utils";
 import type { MotionStaggerProps } from "@/types/ui/motion";
 

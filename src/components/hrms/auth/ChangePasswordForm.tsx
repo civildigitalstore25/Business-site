@@ -7,7 +7,7 @@ import { changePasswordSchema } from "@shared/schemas/auth";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/hrms/common/FormField";
 import { useChangePassword } from "@/hooks/hrms/useSession";
-import { HRMS_COPY } from "@/lib/constants/hrms";
+import { HRMS_COPY } from "@/constants/hrms";
 import { ApiError, errorMessage } from "@/lib/hrms/api-client";
 import type { ChangePasswordFormProps, ChangePasswordInput } from "@/types/hrms";
 

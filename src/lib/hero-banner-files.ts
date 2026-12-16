@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HERO_BANNERS } from "@/lib/constants/hero-banners";
+import { HERO_BANNERS } from "@/constants/hero-banners";
 import type { HeroBanner } from "@/types";
 
 export function getHeroBanners(): HeroBanner[] {

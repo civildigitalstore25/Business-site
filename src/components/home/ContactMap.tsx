@@ -1,5 +1,5 @@
 import { Mail, MapPin } from "lucide-react";
-import { CONTACT, MAP_EMBED_SRC, SITE } from "@/lib/constants";
+import { CONTACT, MAP_EMBED_SRC, SITE } from "@/constants";
 
 export function ContactMap() {
   return (

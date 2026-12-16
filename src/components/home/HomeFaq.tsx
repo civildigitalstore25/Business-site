@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FAQ_ITEMS } from "@/lib/constants";
-import { MotionSection } from "@/components/common/MotionSection";
+import { FAQ_ITEMS } from "@/constants";
+import { MotionSection } from "@/components/motion/MotionSection";
 
 export function HomeFaq() {
   const [openId, setOpenId] = useState<string | null>(null);

@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { DEVELOPMENT_PRINCIPLES, ROUTES } from "@/lib/constants";
-import type { DevelopmentPrinciple } from "@/lib/constants/principles";
-import { MotionSection } from "@/components/common/MotionSection";
+import { DEVELOPMENT_PRINCIPLES, ROUTES } from "@/constants";
+import type { DevelopmentPrinciple } from "@/constants/principles";
+import { MotionSection } from "@/components/motion/MotionSection";
 
 const ROTATE_MS = 2000;
 

@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import Link from "next/link";
-import { SOCIAL_LINKS } from "@/lib/constants/footer";
+import { SOCIAL_LINKS } from "@/constants/footer";
 import { cn } from "@/lib/utils";
 import type { SocialIconProps } from "@/types/ui/social-icon";
 

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { HRMS_CSRF } from "@/lib/constants/hrms/api";
-import { HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/lib/constants/hrms/routes";
+import { HRMS_CSRF } from "@/constants/hrms/api";
+import { HRMS_NEXT_PARAM, HRMS_ROUTES } from "@/constants/hrms/routes";
 
 /**
  * Optimistic redirect only: visitors with no HRMS session cookie are sent to the sign-in

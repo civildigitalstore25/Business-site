@@ -1,9 +1,9 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { COURSE_PAGE_COPY } from "@/lib/constants/courses";
+import { COURSE_PAGE_COPY } from "@/constants/courses";
 import { scrollToSectionId } from "@/lib/scroll-to-section";
-import { MotionSection } from "@/components/common/MotionSection";
+import { MotionSection } from "@/components/motion/MotionSection";
 
 export function CourseFinalCtaSection() {
   const { finalCta } = COURSE_PAGE_COPY;

@@ -1,4 +1,4 @@
-import { DATE_FORMATS, HRMS_LOCALE } from "@/lib/constants/hrms";
+import { DATE_FORMATS, HRMS_LOCALE } from "@/constants/hrms";
 
 type DateFormat = keyof typeof DATE_FORMATS;
 

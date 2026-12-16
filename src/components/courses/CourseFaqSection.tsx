@@ -4,8 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { COURSE_FAQS, COURSE_PAGE_COPY } from "@/lib/constants/courses";
-import { MotionSection } from "@/components/common/MotionSection";
+import { COURSE_FAQS, COURSE_PAGE_COPY } from "@/constants/courses";
+import { MotionSection } from "@/components/motion/MotionSection";
 
 export function CourseFaqSection() {
   const [openId, setOpenId] = useState<string | null>(COURSE_FAQS[0]?.id ?? null);

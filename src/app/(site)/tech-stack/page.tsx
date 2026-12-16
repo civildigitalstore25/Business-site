@@ -1,6 +1,6 @@
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import { ArrowRight } from "lucide-react";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/constants";
 import { TechStackFilter } from "@/components/tech-stack/TechStackFilter";
 
 export const metadata = {

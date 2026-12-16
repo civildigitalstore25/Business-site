@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SERVICES_LIST } from "@/lib/constants";
+import { SERVICES_LIST } from "@/constants";
 import { cn } from "@/lib/utils";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { ServicesSidebar } from "@/components/services/ServicesSidebar";

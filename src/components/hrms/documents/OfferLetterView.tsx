@@ -2,7 +2,7 @@ import {
   DOCUMENT_TEXT,
   EMPLOYMENT_TYPE_LABELS,
   labelFor,
-} from "@/lib/constants/hrms";
+} from "@/constants/hrms";
 import { formatInr, formatLetterDate } from "@/lib/hrms/format";
 import type { OfferLetterViewProps } from "@/types/hrms";
 import { DocumentSheet } from "./DocumentSheet";

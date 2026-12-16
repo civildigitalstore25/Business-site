@@ -1,4 +1,4 @@
-import { CONSULTATION_STEPS } from "@/lib/constants";
+import { CONSULTATION_STEPS } from "@/constants";
 
 type Props = {
   step: number;

@@ -1,14 +1,14 @@
 "use client";
 
-import { SectionLink as Link } from "@/components/common/SectionLink";
+import { SectionLink as Link } from "@/components/shared/SectionLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ROUTES, NAV_LINKS, SITE, PUBLIC_ASSETS } from "@/lib/constants";
-import { NavDropdown } from "@/components/common/NavDropdown";
-import type { NavChild } from "@/lib/constants/nav";
+import { ROUTES, NAV_LINKS, SITE, PUBLIC_ASSETS } from "@/constants";
+import { NavDropdown } from "@/components/layout/NavDropdown";
+import type { NavChild } from "@/constants/nav";
 
 function isNavActive(pathname: string, href: string, children?: readonly NavChild[]) {
   if (children?.length) {
