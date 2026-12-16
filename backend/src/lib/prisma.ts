@@ -24,6 +24,8 @@ export const prisma =
   globalForPrisma.__hrmsPrisma ??
   new PrismaClient({
     adapter: new PrismaPg(buildPgAdapterConfig(env.DATABASE_URL)),
+    // Remote Postgres (Supabase) can exceed Prisma's 5s interactive default.
+    transactionOptions: { maxWait: 10_000, timeout: 20_000 },
   });
 
 if (process.env.NODE_ENV !== "production" || process.env.VERCEL) {
